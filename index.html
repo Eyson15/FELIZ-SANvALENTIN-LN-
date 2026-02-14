@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Lulu — San Valentín</title>
+    <style>
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           RESET Y CONFIGURACIÓN BASE - NIVEL CINEMATOGRÁFICO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rojo-vino: #7a0c0c;
+            --rojo-carmin: #b11226;
+            --rosa-antiguo: #d16c7c;
+            --negro-absoluto: #0b0b0b;
+            --dorado-suave: #d4af37;
+            --blanco-marfil: #f7f2ee;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: var(--negro-absoluto);
+            color: var(--blanco-marfil);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 1: APERTURA CINEMATOGRÁFICA
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-opening {
+            background: #000;
+        }
+
+        .cinema-darkness {
+            text-align: center;
+        }
+
+        .cinema-whisper {
+            font-size: 1.5rem;
+            color: var(--blanco-marfil);
+            opacity: 0;
+            animation: fadeInOut 4s ease-in-out forwards;
+            font-style: italic;
+            letter-spacing: 0.3em;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 2: TÍTULO PRINCIPAL
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.cinema-title {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* ocupa toda la pantalla */
+    display: flex;
+    justify-content: center; /* centra horizontal */
+    align-items: center;     /* centra vertical */
+    flex-direction: column;
+    gap: 2rem;               /* espacio entre título y subtítulos */
+    text-align: center;       /* centra el texto */
+    background: linear-gradient(180deg, #000 0%, var(--rojo-vino) 100%);
+    overflow: hidden;
+    padding: 2rem;
+    color: var(--blanco-suave);
+}
+
+.title-content {
+    z-index: 2; /* para estar sobre overlays o partículas */
+}
+
+/* TITULO PRINCIPAL */
+.valentine-heading {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: titleReveal 2s ease-out 0.5s forwards;
+    text-shadow:
+        0 0 40px var(--rojo-carmin),
+        0 0 80px var(--rojo-vino),
+        0 0 120px var(--rojo-carmin);
+}
+
+/* SUBTÍTULO */
+.cinema-subtitle {
+    font-size: clamp(1rem, 3vw, 1.8rem);
+    opacity: 0;
+    animation: subtitleFade 2s ease-out 2s forwards;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+}
+
+/* SUBTEXTO ADICIONAL */
+.cinema-subtext {
+    font-size: clamp(0.9rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    animation: subtitleFade 2s ease-out 3s forwards;
+    color: var(--rosa-antiguo);
+    line-height: 1.6;
+}
+
+/* ANIMACIONES */
+@keyframes titleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes subtitleFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 3: LATIDOS DEL CORAZÓN
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-heartbeat {
+            background: radial-gradient(circle, var(--rojo-vino) 0%, #000 70%);
+        }
+
+        .love-heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .love-heart {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--rojo-carmin);
+            transform: rotate(45deg);
+            left: 50%;
+            top: 50%;
+            margin: -30px 0 0 -30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .love-heart::before,
+        .love-heart::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--rojo-carmin);
+            border-radius: 50%;
+        }
+
+        .love-heart::before {
+            top: -30px;
+            left: 0;
+        }
+
+        .love-heart::after {
+            left: 30px;
+            top: 0;
+        }
+
+        .cinema-delay-1 {
+            opacity: 0.6;
+            transform: scale(1.3) rotate(45deg);
+            animation-delay: 0.3s;
+        }
+
+        .cinema-delay-2 {
+            opacity: 0.3;
+            transform: scale(1.6) rotate(45deg);
+            animation-delay: 0.6s;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 4: POESÍA INICIAL
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-poetry {
+            background: linear-gradient(135deg, #000 0%, var(--rojo-vino) 100%);
+        }
+
+        .cinema-text-elegant {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            line-height: 2;
+            font-style: italic;
+            opacity: 0;
+            animation: poetryReveal 3s ease-out forwards;
+            max-width: 800px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 5: FLORES FLOTANDO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-flowers {
+            background: radial-gradient(ellipse at center, #1a0505 0%, #000 100%);
+        }
+
+        .love-flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--rosa-antiguo), var(--rojo-carmin));
+            border-radius: 50% 0 50% 0;
+            animation: floatFlower 8s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--rosa-antiguo);
+        }
+
+        .love-flower:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+        .love-flower:nth-child(2) { left: 30%; top: 60%; animation-delay: 1s; }
+        .love-flower:nth-child(3) { left: 60%; top: 30%; animation-delay: 2s; }
+        .love-flower:nth-child(4) { left: 80%; top: 70%; animation-delay: 3s; }
+        .love-flower:nth-child(5) { left: 50%; top: 50%; animation-delay: 4s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 6: PÉTALOS CAYENDO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-petals {
+            background: linear-gradient(to bottom, #0f0000 0%, #000 100%);
+        }
+
+        .love-petal {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--rosa-antiguo);
+            border-radius: 50% 0;
+            animation: petalFall 12s linear infinite;
+            opacity: 0.7;
+        }
+
+        .love-petal:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .love-petal:nth-child(2) { left: 25%; animation-delay: 2s; }
+        .love-petal:nth-child(3) { left: 40%; animation-delay: 4s; }
+        .love-petal:nth-child(4) { left: 60%; animation-delay: 6s; }
+        .love-petal:nth-child(5) { left: 75%; animation-delay: 8s; }
+        .love-petal:nth-child(6) { left: 90%; animation-delay: 10s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 7: MÁQUINA DE ESCRIBIR
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-typewriter {
+            background: #000;
+        }
+
+        .cinema-type {
+            font-size: clamp(1.2rem, 3vw, 2.2rem);
+            max-width: 900px;
+            text-align: center;
+            overflow: hidden;
+            border-right: 3px solid var(--dorado-suave);
+            white-space: nowrap;
+            animation: typing 4s steps(50) 1s forwards, blink 0.75s step-end infinite;
+            width: 0;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 8: TE ENCONTRÉ
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-discovery {
+            background: radial-gradient(circle at 30% 50%, var(--rojo-vino) 0%, #000 70%);
+        }
+
+        .love-revelation {
+            text-align: center;
+            opacity: 0;
+            animation: revealSlow 3s ease-out forwards;
+        }
+
+        .valentine-subtitle {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px var(--dorado-suave);
+        }
+
+        .cinema-text-soft {
+            font-size: clamp(1rem, 2.5vw, 1.6rem);
+            line-height: 2.2;
+            max-width: 700px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 9: GRADIENTE ANIMADO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-gradient {
+            position: relative;
+            background: #000;
+        }
+
+        .love-gradient-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            animation: gradientShift 15s ease-in-out infinite;
+        }
+
+        .love-gradient-layer:nth-child(1) {
+            background: linear-gradient(45deg, var(--rojo-vino), transparent);
+        }
+
+        .love-gradient-layer:nth-child(2) {
+            background: linear-gradient(135deg, var(--rojo-carmin), transparent);
+            animation-delay: 5s;
+        }
+
+        .love-gradient-layer:nth-child(3) {
+            background: linear-gradient(225deg, var(--rosa-antiguo), transparent);
+            animation-delay: 10s;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 10: CARTA ROMÁNTICA
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-letter {
+            background: linear-gradient(to bottom, #0d0000 0%, var(--negro-absoluto) 100%);
+        }
+
+        .love-letter-container {
+            background: rgba(247, 242, 238, 0.05);
+            padding: 4rem 3rem;
+            border: 1px solid var(--dorado-suave);
+            border-radius: 5px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cinema-handwritten {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            line-height: 2.5;
+            color: var(--blanco-marfil);
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 11: SUSURRO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-whisper-section {
+            background: #000;
+        }
+
+        .cinema-whisper-text {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-style: italic;
+            opacity: 0;
+            animation: whisperFade 5s ease-in-out infinite;
+            letter-spacing: 0.1em;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 12: RESPIRACIÓN
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-breathe {
+            background: radial-gradient(circle, var(--rojo-vino) 0%, #000 80%);
+        }
+
+        .love-breathe-container {
+            animation: breatheZoom 4s ease-in-out infinite;
+        }
+
+        .cinema-text-breathe {
+            font-size: clamp(1.8rem, 5vw, 4rem);
+            text-align: center;
+            text-shadow: 0 0 40px var(--rojo-carmin);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 13: PROMESAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-promises {
+            background: linear-gradient(to bottom, #000 0%, var(--rojo-vino) 100%);
+        }
+
+        .love-promise-list {
+            text-align: center;
+        }
+
+        .cinema-promise {
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            margin: 2rem 0;
+            opacity: 0;
+            animation: promiseReveal 1s ease-out forwards;
+        }
+
+        .cinema-promise:nth-child(1) { animation-delay: 0.5s; }
+        .cinema-promise:nth-child(2) { animation-delay: 1.5s; }
+        .cinema-promise:nth-child(3) { animation-delay: 2.5s; }
+        .cinema-promise:nth-child(4) { animation-delay: 3.5s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 14: FRASES EFÍMERAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-ephemeral {
+            background: #000;
+        }
+
+        .cinema-fade-cycle {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            opacity: 0;
+            animation: fadeCycle 12s ease-in-out infinite;
+        }
+
+        .love-text-1 { animation-delay: 0s; }
+        .love-text-2 { animation-delay: 4s; }
+        .love-text-3 { animation-delay: 8s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 15: SIEMPRE TÚ
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-always {
+            background: radial-gradient(circle, var(--rojo-carmin) 0%, #000 70%);
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .valentine-heading-large {
+            font-size: clamp(3rem, 8vw, 7rem);
+            text-shadow: 0 0 60px var(--dorado-suave);
+        }
+
+        .love-infinity-symbol {
+            width: 100px;
+            height: 50px;
+            border: 3px solid var(--dorado-suave);
+            border-radius: 50%;
+            position: relative;
+            animation: rotate360 10s linear infinite;
+        }
+
+        .love-infinity-symbol::before {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 50px;
+            border: 3px solid var(--dorado-suave);
+            border-radius: 50%;
+            left: -50px;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 16-18: LUZ Y ONDAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-light-sweep {
+            background: #000;
+        }
+
+        .love-light-ray {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--dorado-suave), transparent);
+            animation: sweepLight 3s ease-in-out infinite;
+        }
+
+        .cinema-sound-waves {
+            background: radial-gradient(ellipse at center, #1a0000 0%, #000 100%);
+        }
+
+        .love-wave {
+            position: absolute;
+            width: 80%;
+            height: 3px;
+            background: var(--rojo-carmin);
+            opacity: 0.5;
+            animation: waveOscillate 2s ease-in-out infinite;
+        }
+
+        .love-wave:nth-child(1) { top: 30%; }
+        .love-wave:nth-child(2) { top: 40%; animation-delay: 0.2s; }
+        .love-wave:nth-child(3) { top: 50%; animation-delay: 0.4s; }
+        .love-wave:nth-child(4) { top: 60%; animation-delay: 0.6s; }
+        .love-wave:nth-child(5) { top: 70%; animation-delay: 0.8s; }
+
+        .cinema-gallery {
+    background: var(--negro-absoluto);
+    padding: 4rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.love-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* CONTENEDOR GENERAL (IMAGEN O VIDEO) */
+.love-photo {
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--rojo-vino), var(--rosa-antiguo));
+    border: 2px solid var(--dorado-suave);
+    border-radius: 14px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* HOVER CINEMATOGRÁFICO */
+.love-photo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 60px rgba(177, 18, 38, 0.5);
+}
+
+/* IMÁGENES */
+.love-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.95) contrast(1.05);
+}
+
+/* VIDEOS */
+.love-photo video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          /* 👈 CLAVE: no se deforma */
+    display: block;
+    border-radius: inherit;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+/* EFECTO CINE SUTIL */
+.love-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(255,255,255,0.08),
+        rgba(0,0,0,0.35)
+    );
+    pointer-events: none;
+}
+
+/* RESPONSIVE EXTRA (MÓVIL) */
+@media (max-width: 480px) {
+    .love-photo {
+        border-radius: 10px;
+    }
+}
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 20-21: NOSTALGIA Y TE AMO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-nostalgia {
+            background: linear-gradient(to bottom, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .cinema-text-nostalgic {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            line-height: 2.5;
+            max-width: 700px;
+            filter: sepia(0.3);
+        }
+
+        .cinema-minimal {
+            background: #000;
+        }
+
+        .valentine-declaration {
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-shadow: 0 0 80px var(--rojo-carmin);
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 22: ECO TE AMO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-repetition {
+            background: radial-gradient(circle, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .love-echo-container {
+            position: relative;
+        }
+
+        .cinema-echo {
+            position: absolute;
+            font-size: clamp(2rem, 6vw, 5rem);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.2;
+        }
+
+        .love-layer-1 { font-size: clamp(2rem, 6vw, 5rem); opacity: 1; }
+        .love-layer-2 { font-size: clamp(2.5rem, 7vw, 6rem); opacity: 0.7; }
+        .love-layer-3 { font-size: clamp(3rem, 8vw, 7rem); opacity: 0.5; }
+        .love-layer-4 { font-size: clamp(3.5rem, 9vw, 8rem); opacity: 0.3; }
+        .love-layer-5 { font-size: clamp(4rem, 10vw, 9rem); opacity: 0.1; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 23-24: CÓDIGO Y CONSTELACIONES
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-code {
+            background: #000;
+            flex-direction: column;
+        }
+
+        .cinema-digit {
+            display: block;
+            font-family: 'Courier New', monospace;
+            color: var(--rojo-carmin);
+            font-size: 1.5rem;
+            opacity: 0.3;
+            animation: digitRain 5s linear infinite;
+        }
+
+        .cinema-decode {
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-top: 2rem;
+            letter-spacing: 0.5em;
+        }
+
+        .cinema-constellation {
+            background: #000;
+        }
+
+        .love-star {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--dorado-suave);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--dorado-suave);
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .cinema-cosmic-text {
+            position: absolute;
+            bottom: 10%;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 25-27: SILENCIO Y PARTÍCULAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-silence {
+            background: var(--negro-absoluto);
+        }
+
+        .cinema-slow-reveal {
+            background: linear-gradient(to bottom, #000 0%, var(--rojo-vino) 100%);
+        }
+
+        .cinema-text-fade-slow {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+            line-height: 2.5;
+            opacity: 0;
+            animation: slowFadeIn 5s ease-out forwards;
+        }
+
+        .cinema-particles {
+            background: radial-gradient(circle, #0d0000 0%, #000 100%);
+        }
+
+        .love-particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--dorado-suave);
+            border-radius: 50%;
+            animation: particleDrift 10s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--dorado-suave);
+        }
+
+        .love-particle:nth-child(1) { left: 10%; top: 10%; animation-delay: 0s; }
+        .love-particle:nth-child(2) { left: 30%; top: 20%; animation-delay: 1s; }
+        .love-particle:nth-child(3) { left: 50%; top: 30%; animation-delay: 2s; }
+        .love-particle:nth-child(4) { left: 70%; top: 40%; animation-delay: 3s; }
+        .love-particle:nth-child(5) { left: 20%; top: 60%; animation-delay: 4s; }
+        .love-particle:nth-child(6) { left: 40%; top: 70%; animation-delay: 5s; }
+        .love-particle:nth-child(7) { left: 60%; top: 80%; animation-delay: 6s; }
+        .love-particle:nth-child(8) { left: 80%; top: 90%; animation-delay: 7s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 28: HOGAR
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-home {
+            background: linear-gradient(135deg, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .love-home-container {
+            text-align: center;
+            max-width: 700px;
+        }
+
+        .cinema-comfort {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 2rem;
+            text-shadow: 0 0 40px var(--dorado-suave);
+        }
+
+        .cinema-text-warm {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            line-height: 2.5;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 29: RESPLANDOR ROJO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-red-glow {
+            background: #000;
+        }
+
+        .love-red-ambient {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .cinema-red-light {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--rojo-carmin), transparent);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: redPulse 4s ease-in-out infinite;
+        }
+
+        .love-glow-1 { top: 20%; left: 20%; }
+        .love-glow-2 { top: 50%; left: 60%; animation-delay: 1.3s; }
+        .love-glow-3 { top: 70%; left: 30%; animation-delay: 2.6s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 30-31: ETERNIDAD Y POEMA
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-eternity {
+            background: radial-gradient(ellipse at center, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .cinema-eternal-text {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            line-height: 2.5;
+            max-width: 800px;
+            animation: eternalGlow 5s ease-in-out infinite;
+        }
+
+        .cinema-poem-extended {
+            background: linear-gradient(to bottom, #000 0%, var(--rojo-vino) 50%, #000 100%);
+        }
+
+        .love-poem-container {
+            max-width: 900px;
+            padding: 3rem;
+        }
+
+        .cinema-stanza {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            line-height: 2.5;
+            text-align: center;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 32: SUEÑO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-dream {
+            background: #000;
+        }
+
+        .love-dream-sequence {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .cinema-dream-layer {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: dreamFloat 8s ease-in-out infinite;
+        }
+
+        .love-float-1 {
+            background: radial-gradient(circle, var(--rosa-antiguo), transparent);
+            top: 20%;
+            left: 20%;
+        }
+
+        .love-float-2 {
+            background: radial-gradient(circle, var(--rojo-carmin), transparent);
+            top: 50%;
+            left: 50%;
+            animation-delay: 2s;
+        }
+
+        .love-float-3 {
+            background: radial-gradient(circle, var(--dorado-suave), transparent);
+            top: 70%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .cinema-dream-text {
+            position: absolute;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 33-35: HOY Y SIEMPRE, BRILLOS, LOOP
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-today-forever {
+            background: radial-gradient(circle, var(--rojo-carmin) 0%, #000 80%);
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .valentine-heading-emphasis {
+            font-size: clamp(2.5rem, 7vw, 6rem);
+            text-shadow: 0 0 50px var(--dorado-suave);
+        }
+
+        .cinema-text-promise {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            line-height: 2.5;
+        }
+
+        .cinema-shimmer {
+            background: #000;
+        }
+
+        .cinema-sparkle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--dorado-suave);
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--dorado-suave);
+        }
+
+        .cinema-sparkle:nth-child(1) { top: 20%; left: 30%; }
+        .cinema-sparkle:nth-child(2) { top: 40%; left: 60%; animation-delay: 0.5s; }
+        .cinema-sparkle:nth-child(3) { top: 60%; left: 20%; animation-delay: 1s; }
+        .cinema-sparkle:nth-child(4) { top: 80%; left: 70%; animation-delay: 1.5s; }
+
+        .cinema-loop {
+            background: radial-gradient(ellipse at center, var(--rojo-vino) 0%, #000 100%);
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .cinema-infinity-svg {
+            width: 200px;
+            height: 100px;
+        }
+
+        .love-infinity-path {
+            fill: none;
+            stroke: var(--dorado-suave);
+            stroke-width: 2;
+            animation: drawPath 5s ease-in-out infinite;
+        }
+
+        .cinema-loop-text {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 36-38: TIPOGRAFÍA, CALMA, PASIÓN
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-typography-bold {
+            background: linear-gradient(135deg, #000 0%, var(--rojo-vino) 100%);
+        }
+
+        .valentine-mega-text {
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            line-height: 1.2;
+            text-shadow: 0 0 100px var(--rojo-carmin);
+            animation: megaGlow 4s ease-in-out infinite;
+        }
+
+        .cinema-calm {
+            background: #000;
+        }
+
+        .cinema-text-peaceful {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+        }
+
+        .cinema-passion {
+            background: radial-gradient(circle, var(--rojo-carmin) 0%, #000 100%);
+            flex-direction: column;
+        }
+
+        .cinema-flame {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(to top, var(--rojo-vino), var(--rojo-carmin), var(--dorado-suave));
+            border-radius: 50% 50% 0 0;
+            animation: flameFlicker 1.5s ease-in-out infinite;
+            margin-bottom: 2rem;
+        }
+
+        .cinema-text-passionate {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            text-align: center;
+            line-height: 2.5;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 39: GLITCH ROMÁNTICO
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-glitch-soft {
+            background: #000;
+        }
+
+        .love-glitch-container {
+            position: relative;
+        }
+
+        .cinema-glitch-text {
+            font-size: clamp(3rem, 8vw, 7rem);
+            position: relative;
+        }
+
+        .love-glitch-layer-1,
+        .love-glitch-layer-2,
+        .love-glitch-layer-3 {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+
+        .love-glitch-layer-1 {
+            color: var(--blanco-marfil);
+            z-index: 3;
+        }
+
+        .love-glitch-layer-2 {
+            color: var(--rojo-carmin);
+            z-index: 2;
+            animation: glitch1 2s infinite;
+        }
+
+        .love-glitch-layer-3 {
+            color: var(--dorado-suave);
+            z-index: 1;
+            animation: glitch2 2s infinite;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 40-43: TRANSICIÓN, CARTA FINAL, NOMBRE, FECHA
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-transition {
+            background: #000;
+        }
+
+        .love-transition-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, var(--rojo-vino), transparent);
+            opacity: 0;
+            animation: crossfade 6s ease-in-out infinite;
+        }
+
+        .cinema-dissolve-2 {
+            animation-delay: 3s;
+        }
+
+        .cinema-final-letter {
+            background: linear-gradient(to bottom, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .love-letter-final {
+            background: rgba(247, 242, 238, 0.03);
+            padding: 4rem 3rem;
+            border: 1px solid var(--dorado-suave);
+            border-radius: 10px;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cinema-handwritten-final {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            line-height: 2.8;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+        }
+
+        .cinema-name-highlight {
+            background: radial-gradient(circle, var(--rojo-carmin) 0%, #000 100%);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .valentine-name-shine {
+            font-size: clamp(4rem, 10vw, 9rem);
+            text-shadow: 0 0 80px var(--dorado-suave), 0 0 120px var(--rojo-carmin);
+            animation: nameShine 3s ease-in-out infinite;
+        }
+
+        .cinema-subtitle-name {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-style: italic;
+        }
+
+        .cinema-date {
+            background: linear-gradient(to bottom, #000 0%, var(--rojo-vino) 100%);
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cinema-date-text {
+            font-size: clamp(2rem, 5vw, 4rem);
+            letter-spacing: 0.2em;
+        }
+
+        .cinema-date-subtext {
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            font-style: italic;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 44: MARIPOSAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-butterflies {
+            background: radial-gradient(ellipse at center, #0d0000 0%, #000 100%);
+        }
+
+        .love-butterfly {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: linear-gradient(to right, var(--rosa-antiguo), var(--rojo-carmin));
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+            animation: butterflyFly 8s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .love-butterfly:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .love-butterfly:nth-child(2) { top: 40%; left: 30%; animation-delay: 1.5s; }
+        .love-butterfly:nth-child(3) { top: 60%; left: 50%; animation-delay: 3s; }
+        .love-butterfly:nth-child(4) { top: 30%; left: 70%; animation-delay: 4.5s; }
+        .love-butterfly:nth-child(5) { top: 80%; left: 85%; animation-delay: 6s; }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ESCENA 45-50: OSCURECIMIENTO Y CIERRE
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        .cinema-darken {
+            background: linear-gradient(to bottom, var(--rojo-vino) 0%, #000 100%);
+        }
+
+        .love-darkness-veil {
+            width: 100%;
+            height: 100%;
+            background: #000;
+            opacity: 0;
+            animation: darken 5s ease-in forwards;
+        }
+
+        .cinema-last-words {
+            background: #000;
+        }
+
+        .cinema-text-final {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-align: center;
+            line-height: 2.5;
+            opacity: 0;
+            animation: finalFade 4s ease-in forwards;
+        }
+
+        .cinema-tiny-text {
+            background: #000;
+        }
+
+        .cinema-whisper-tiny {
+            font-size: clamp(0.8rem, 2vw, 1.2rem);
+            opacity: 0.3;
+            letter-spacing: 0.5em;
+            animation: tinyPulse 3s ease-in-out infinite;
+        }
+
+        .cinema-fade-black {
+            background: #000;
+        }
+
+        .love-black-screen {
+            width: 100%;
+            height: 100%;
+            background: #000;
+        }
+
+        .cinema-credits {
+            background: #000;
+            flex-direction: column;
+        }
+
+        .love-credits-scroll {
+            text-align: center;
+            animation: creditsRoll 20s linear infinite;
+        }
+
+        .cinema-credit-line {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            margin: 1.5rem 0;
+            opacity: 0.7;
+        }
+
+        .love-special {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            color: var(--dorado-suave);
+            margin-top: 3rem;
+            opacity: 1;
+        }
+
+        .cinema-end {
+            background: #000;
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           ANIMACIONES CINEMATOGRÁFICAS
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes titleReveal {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes subtitleFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1) rotate(45deg); }
+            25% { transform: scale(1.1) rotate(45deg); }
+            50% { transform: scale(1) rotate(45deg); }
+        }
+
+        @keyframes poetryReveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatFlower {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        @keyframes petalFall {
+            from { top: -10%; transform: rotateZ(0deg); opacity: 0.7; }
+            to { top: 110%; transform: rotateZ(360deg); opacity: 0; }
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        @keyframes revealSlow {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { transform: translateX(0) translateY(0); opacity: 0.3; }
+            50% { transform: translateX(100px) translateY(50px); opacity: 0.5; }
+        }
+
+        @keyframes whisperFade {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes breatheZoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes promiseReveal {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeCycle {
+            0%, 33%, 100% { opacity: 0; }
+            16% { opacity: 1; }
+        }
+
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes sweepLight {
+            from { left: -10%; opacity: 0; }
+            50% { opacity: 1; }
+            to { left: 110%; opacity: 0; }
+        }
+
+        @keyframes waveOscillate {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.2); }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 40px var(--rojo-carmin); }
+            50% { text-shadow: 0 0 80px var(--rojo-carmin), 0 0 120px var(--rojo-vino); }
+        }
+
+        @keyframes digitRain {
+            from { transform: translateY(-100%); opacity: 0; }
+            50% { opacity: 0.7; }
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        @keyframes slowFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes particleDrift {
+            0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+            50% { transform: translate(50px, -50px); opacity: 1; }
+        }
+
+        @keyframes redPulse {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @keyframes eternalGlow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; text-shadow: 0 0 40px var(--dorado-suave); }
+        }
+
+        @keyframes dreamFloat {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-30px, 30px); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(2); }
+        }
+
+        @keyframes drawPath {
+            0% { stroke-dasharray: 0 1000; }
+            100% { stroke-dasharray: 1000 0; }
+        }
+
+        @keyframes megaGlow {
+            0%, 100% { text-shadow: 0 0 60px var(--rojo-carmin); }
+            50% { text-shadow: 0 0 120px var(--rojo-carmin), 0 0 180px var(--rojo-vino); }
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(1.1); opacity: 0.9; }
+        }
+
+        @keyframes glitch1 {
+            0%, 100% { transform: translate(0); }
+            33% { transform: translate(-2px, 2px); }
+            66% { transform: translate(2px, -2px); }
+        }
+
+        @keyframes glitch2 {
+            0%, 100% { transform: translate(0); }
+            33% { transform: translate(2px, -2px); }
+            66% { transform: translate(-2px, 2px); }
+        }
+
+        @keyframes crossfade {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes nameShine {
+            0%, 100% { text-shadow: 0 0 60px var(--dorado-suave); }
+            50% { text-shadow: 0 0 120px var(--dorado-suave), 0 0 180px var(--rojo-carmin); }
+        }
+
+        @keyframes butterflyFly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(100px, -50px) rotate(10deg); }
+            50% { transform: translate(50px, -100px) rotate(-10deg); }
+            75% { transform: translate(-50px, -50px) rotate(5deg); }
+        }
+
+        @keyframes darken {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes finalFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes tinyPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        @keyframes creditsRoll {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-100%); }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           RESPONSIVE - MOBILE FIRST
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        @media (max-width: 768px) {
+            section {
+                padding: 1.5rem;
+            }
+
+            .love-letter-container,
+            .love-letter-final {
+                padding: 2rem 1.5rem;
+            }
+
+            .love-photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .cinema-type {
+                white-space: normal;
+                border-right: none;
+                animation: none;
+                width: 100%;
+            }
+        }
+
+        /* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+           EFECTOS CINEMATOGRÁFICOS ADICIONALES
+           ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.15),
+                    rgba(0, 0, 0, 0.15) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+            pointer-events: none;
+            z-index: 9998;
+        }
+
+        /* Efecto de grano cinematográfico */
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ESCENA 1: Apertura cinematográfica -->
+<section class="cinema-opening love-fade-in valentine-intro">
+    <div class="cinema-darkness">
+        <p class="cinema-whisper">Para ti mi girl...</p>
+    </div>
+</section>
+
+<!-- ESCENA 2: Título principal San Valentín -->
+<section class="cinema-title valentine-main love-elegant">
+    <div class="title-overlay"></div>
+
+    <div class="title-content">
+        <h1 class="valentine-heading cinema-glow">
+            ¡Feliz San Valentín!
+        </h1>
+
+        <p class="cinema-subtitle love-soft">
+            Una historia de amor verdadero<br>
+            que comienza en cada latido,<br>
+            que vive en cada sonrisa,<br>
+            que brilla en cada mirada.
+        </p>
+
+        <p class="cinema-subtext love-romantic">
+            Mi amor, gracias por cada instante compartido.<br>
+            Hoy celebramos nuestro amor, cada día y siempre.<br>
+            Te amo más allá de las palabras.
+        </p>
+    </div>
+</section>
+
+
+    <!-- partículas románticas sutiles -->
+    <div class="title-particles">
+        <span>💜</span>
+        <span>✨</span>
+        <span>🦋</span>
+        <span>💖</span>
+        <span>🌹</span>
+    </div>
+</section>
+
+<!-- ESCENA 3: Latidos del corazón animados -->
+<section class="cinema-heartbeat love-pulse valentine-rhythm">
+    <div class="love-heart-container">
+        <div class="love-heart cinema-beat"></div>
+        <div class="love-heart cinema-beat cinema-delay-1"></div>
+        <div class="love-heart cinema-beat cinema-delay-2"></div>
+    </div>
+</section>
+
+<!-- ESCENA 4: Frase poética inicial -->
+<section class="cinema-poetry love-verse valentine-opening">
+    <p class="cinema-text-elegant love-centered">
+        En el silencio de la noche,<br>
+        tu nombre es la única palabra<br>
+        que mi corazón pronuncia
+    </p>
+</section>
+
+<!-- ESCENA 5: Flores flotando lentamente -->
+<section class="cinema-flowers love-floating valentine-garden">
+    <div class="love-flower cinema-float cinema-delay-1"></div>
+    <div class="love-flower cinema-float cinema-delay-2"></div>
+    <div class="love-flower cinema-float cinema-delay-3"></div>
+    <div class="love-flower cinema-float cinema-delay-4"></div>
+    <div class="love-flower cinema-float cinema-delay-5"></div>
+</section>
+
+<!-- ESCENA 6: Pétalos cayendo en cámara lenta -->
+<section class="cinema-petals love-falling valentine-rain">
+    <div class="valentine-petal-container">
+        <span class="love-petal cinema-slowfall"></span>
+        <span class="love-petal cinema-slowfall cinema-delay-1"></span>
+        <span class="love-petal cinema-slowfall cinema-delay-2"></span>
+        <span class="love-petal cinema-slowfall cinema-delay-3"></span>
+        <span class="love-petal cinema-slowfall cinema-delay-4"></span>
+        <span class="love-petal cinema-slowfall cinema-delay-5"></span>
+    </div>
+</section>
+
+<!-- ESCENA 7: Texto con efecto máquina de escribir -->
+<section class="cinema-typewriter love-writing valentine-message">
+    <p class="cinema-type love-slow">
+        Cada letra de tu nombre es un verso que guardo en mi alma
+    </p>
+</section>
+
+<!-- ESCENA 8: Sección "Te encontré" -->
+<section class="cinema-discovery love-moment valentine-encontre">
+    <div class="love-revelation cinema-appear">
+        <h2 class="valentine-subtitle cinema-glow">Te encontré</h2>
+        <p class="cinema-text-soft love-breathe">
+            Entre miles de caminos,<br>
+            entre infinitas posibilidades,<br>
+            el universo conspiró<br>
+            para que nuestras almas se reconocieran
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 9: Fondo degradado animado profundo -->
+<section class="cinema-gradient love-shift valentine-depth">
+    <div class="love-gradient-layer cinema-animate"></div>
+    <div class="love-gradient-layer cinema-animate cinema-delay-1"></div>
+    <div class="love-gradient-layer cinema-animate cinema-delay-2"></div>
+</section>
+
+<!-- ESCENA 10: Carta romántica central -->
+<section class="cinema-letter love-carta valentine-words">
+    <div class="love-letter-container cinema-paper">
+        <div class="cinema-light"></div>
+
+        <p class="cinema-handwritten love-intimate">
+            Mi niña hermosa,<br><br>
+
+            Hay amores que se dicen,<br>
+            y hay amores que simplemente se sienten.<br>
+            El mío por ti vive en cada silencio,<br>
+            en cada latido que no necesita explicación.<br><br>
+
+            Llegaste sin ruido,<br>
+            como llega lo eterno,<br>
+            y desde entonces todo tuvo sentido:<br>
+            mis días, mis miedos,<br>
+            incluso mis sueños.<br><br>
+
+            Eres el amanecer después de la tormenta,<br>
+            la calma cuando el mundo pesa,<br>
+            la certeza cuando dudo,<br>
+            el hogar al que siempre quiero volver.<br><br>
+
+            Contigo entendí que el amor verdadero<br>
+            no grita…<br>
+            <span class="cinema-pause"></span>
+            susurra.<br><br>
+
+            No busca.<br>
+            Encuentra.<br><br>
+
+            No promete.<br>
+            Cumple.
+        </p>
+
+        <span class="cinema-signature">
+            — Para ti, siempre.
+        </span>
+    </div>
+</section>
+
+
+<!-- ESCENA 11: Texto tipo susurro -->
+<section class="cinema-whisper-section love-quiet valentine-soft">
+    <p class="cinema-whisper-text love-fade">Eres mi silencio favorito</p>
+</section>
+
+<!-- ESCENA 12: Efecto respiración (zoom suave) -->
+<section class="cinema-breathe love-zoom valentine-vida">
+    <div class="love-breathe-container cinema-pulse-slow">
+        <p class="cinema-text-breathe">Respiro tu nombre</p>
+    </div>
+</section>
+
+<!-- ESCENA 13: Promesas silenciosas -->
+<section class="cinema-promises love-vows valentine-eternidad">
+    <div class="love-promise-list cinema-reveal">
+        <p class="cinema-promise love-appear cinema-delay-1">Cuidarte en silencio</p>
+        <p class="cinema-promise love-appear cinema-delay-2">Amarte sin condiciones</p>
+        <p class="cinema-promise love-appear cinema-delay-3">Estar presente siempre</p>
+        <p class="cinema-promise love-appear cinema-delay-4">Proteger lo nuestro</p>
+    </div>
+</section>
+
+<!-- ESCENA 14: Frases que aparecen y desaparecen -->
+<section class="cinema-ephemeral love-transient valentine-momentos">
+    <p class="cinema-fade-cycle love-text-1">Tus ojos guardan galaxias</p>
+    <p class="cinema-fade-cycle love-text-2">Tu risa es mi melodía</p>
+    <p class="cinema-fade-cycle love-text-3">Tu presencia es mi hogar</p>
+</section>
+
+<!-- ESCENA 15: Sección "Siempre tú" -->
+<section class="cinema-always love-constant valentine-siempre">
+    <h2 class="valentine-heading-large cinema-emphasis">Siempre tú</h2>
+    <div class="love-infinity-symbol cinema-rotate"></div>
+</section>
+
+<!-- ESCENA 16: Luz cálida cruzando pantalla -->
+<section class="cinema-light-sweep love-warmth valentine-luz">
+    <div class="love-light-ray cinema-cross"></div>
+    <div class="love-light-ray cinema-cross cinema-delay-1"></div>
+    <div class="love-light-ray cinema-cross cinema-delay-2"></div>
+</section>
+
+<!-- ESCENA 17: Sección musical preparada -->
+<section class="cinema-music-section love-audio valentine-sonido">
+    <audio id="valentine-music" loop>
+        <source src="Musica/romantic.mp3" type="audio/mpeg">
+    </audio>
+    <div class="love-music-visual cinema-waves"></div>
+</section>
+
+<!-- ESCENA 18: Ondas visuales musicales -->
+<section class="cinema-sound-waves love-frequency valentine-ondas">
+    <div class="love-wave cinema-oscillate"></div>
+    <div class="love-wave cinema-oscillate cinema-delay-1"></div>
+    <div class="love-wave cinema-oscillate cinema-delay-2"></div>
+    <div class="love-wave cinema-oscillate cinema-delay-3"></div>
+    <div class="love-wave cinema-oscillate cinema-delay-4"></div>
+</section>
+
+<!-- ESCENA 19: Galería emocional (estructura) -->
+<section class="cinema-gallery love-memories valentine-recuerdos">
+    <div class="love-photo-grid cinema-mosaic">
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento1.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento2.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento3.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento4.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento5.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento6.jpg"></div>
+        <div class="love-photo cinema-frame"><video class="cinema-video"src="Fotos/momento7.mp4"autoplay muted loopplaysinline preload="metadata"></video></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento8.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento9.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento10.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento11.jpg"></div>
+        <div class="love-photo cinema-frame" data-photo="Fotos/momento12.jpg"></div>
+    </div>
+</section>
+
+<!-- ESCENA 20: Nostalgia y recuerdos -->
+<section class="cinema-nostalgia love-past valentine-memoria">
+    <div class="nostalgia-overlay"></div>
+
+    <p class="cinema-text-nostalgic love-sepia">
+        Hay recuerdos que no se miran,<br>
+        se sienten.<br><br>
+
+        Momentos que el tiempo no borra,<br>
+        solo acaricia.<br><br>
+
+        Cada instante contigo<br>
+        es un tesoro silencioso,<br>
+        guardado en el rincón más sagrado<br>
+        de mi corazón.
+    </p>
+
+    <span class="nostalgia-signature">
+        — Nuestro ayer vive en mí
+    </span>
+</section>
+
+<!-- ESCENA 21: Texto minimalista: "Te amo" -->
+<section class="cinema-minimal love-essence valentine-simple">
+    <h3 class="valentine-declaration cinema-pure">Te amo</h3>
+</section>
+
+<!-- ESCENA 22: Repetición poética del amor -->
+<section class="cinema-repetition love-mantra valentine-eco">
+    <div class="love-echo-container cinema-layers">
+        <p class="cinema-echo love-layer-1">Te amo</p>
+        <p class="cinema-echo love-layer-2">Te amo</p>
+        <p class="cinema-echo love-layer-3">Te amo</p>
+        <p class="cinema-echo love-layer-4">Te amo</p>
+        <p class="cinema-echo love-layer-5">Te amo</p>
+        <p class="cinema-echo love-layer-6">Te amo</p>
+        <p class="cinema-echo love-layer-7">Te amo</p>
+    </div>
+</section>
+
+<!-- ESCENA 23: Código visual romántico -->
+<section class="cinema-code love-digital valentine-matrix">
+    <div class="love-code-rain cinema-tech">
+<span class="cinema-digit love-fall">Mi niña</span>
+<span class="cinema-digit love-fall">Mi reina</span>
+<span class="cinema-digit love-fall">Mi chimichurris</span>
+<span class="cinema-digit love-fall">Mi princesa</span>
+<span class="cinema-digit love-fall">Mi amor</span>
+<span class="cinema-digit love-fall">Mi vida</span>
+<span class="cinema-digit love-fall">Mi todo</span>
+<span class="cinema-digit love-fall">Mi cielo</span>
+<span class="cinema-digit love-fall">Mi luz</span>
+<span class="cinema-digit love-fall">Mi paz</span>
+
+<span class="cinema-digit love-fall">Mi razón</span>
+<span class="cinema-digit love-fall">Mi destino</span>
+<span class="cinema-digit love-fall">Mi hogar</span>
+<span class="cinema-digit love-fall">Mi latido</span>
+<span class="cinema-digit love-fall">Mi universo</span>
+<span class="cinema-digit love-fall">Mi eternidad</span>
+<span class="cinema-digit love-fall">Mi refugio</span>
+<span class="cinema-digit love-fall">Mi sueño</span>
+<span class="cinema-digit love-fall">Mi ilusión</span>
+<span class="cinema-digit love-fall">Mi calma</span>
+
+<span class="cinema-digit love-fall">Mi alegría</span>
+<span class="cinema-digit love-fall">Mi sonrisa</span>
+<span class="cinema-digit love-fall">Mi tesoro</span>
+<span class="cinema-digit love-fall">Mi corazón</span>
+<span class="cinema-digit love-fall">Mi promesa</span>
+<span class="cinema-digit love-fall">Mi futuro</span>
+<span class="cinema-digit love-fall">Mi presente</span>
+<span class="cinema-digit love-fall">Mi siempre</span>
+<span class="cinema-digit love-fall">Mi fortuna</span>
+<span class="cinema-digit love-fall">Mi milagro</span>
+
+<span class="cinema-digit love-fall">Mi historia</span>
+<span class="cinema-digit love-fall">Mi aventura</span>
+<span class="cinema-digit love-fall">Mi verdad</span>
+<span class="cinema-digit love-fall">Mi inspiración</span>
+<span class="cinema-digit love-fall">Mi canción</span>
+<span class="cinema-digit love-fall">Mi poema</span>
+<span class="cinema-digit love-fall">Mi universo bonito</span>
+<span class="cinema-digit love-fall">Mi amor eterno</span>
+<span class="cinema-digit love-fall">Mi luz infinita</span>
+<span class="cinema-digit love-fall">Mi todo, siempre</span>
+
+    </div>
+    <p class="cinema-decode love-reveal">L.O.V.E</p>
+</section>
+
+<!-- ESCENA 24: Corazones como constelaciones -->
+<section class="cinema-constellation love-stars valentine-cosmos">
+    <div class="love-star-map cinema-universe">
+        <div class="love-star cinema-twinkle" style="top:20%;left:15%"></div>
+        <div class="love-star cinema-twinkle" style="top:35%;left:45%"></div>
+        <div class="love-star cinema-twinkle" style="top:50%;left:70%"></div>
+        <div class="love-star cinema-twinkle" style="top:65%;left:30%"></div>
+        <div class="love-star cinema-twinkle" style="top:80%;left:60%"></div>
+        <div class="love-star cinema-twinkle" style="top:25%;left:80%"></div>
+        <div class="love-star cinema-twinkle" style="top:45%;left:20%"></div>
+        <div class="love-star cinema-twinkle" style="top:70%;left:85%"></div>
+        <div class="love-star cinema-twinkle" style="top:55%;left:40%"></div>
+        <div class="love-star cinema-twinkle" style="top:30%;left:60%"></div>
+        <div class="love-constellation-line cinema-connect" style="top:20%;left:15%;width:35%;height:2px;transform:rotate(15deg);"></div>
+        <div class="love-constellation-line cinema-connect" style="top:35%;left:45%;width:30%;height:2px;transform:rotate(25deg);"></div>
+        <div class="love-constellation-line cinema-connect" style="top:50%;left:70%;width:25%;height:2px;transform:rotate(-20deg);"></div>
+        <div class="love-constellation-line cinema-connect" style="top:65%;left:30%;width:40%;height:2px;transform:rotate(10deg);"></div>
+        <div class="love-constellation-line cinema-connect" style="top:80%;left:60%;width:20%;height:2px;transform:rotate(-30deg);"></div>
+
+    </div>
+    <p class="cinema-cosmic-text love-centered">Nuestro amor está escrito en las estrellas</p>
+</section>
+
+<!-- ESCENA 25: Sección de silencio elegante -->
+<section class="cinema-silence love-peace valentine-quietud">
+    <div class="love-empty-space cinema-void"></div>
+</section>
+
+<!-- ESCENA 26: Texto centrado con fade lento -->
+<section class="cinema-slow-reveal love-patient valentine-calma">
+    <p class="cinema-text-fade-slow love-gentle">
+        En tus brazos encontré<br>
+        el significado de hogar
+    </p>
+</section>
+
+<!-- ESCENA 27: Partículas doradas flotantes -->
+<section class="cinema-particles love-golden valentine-magia">
+    <div class="love-particle-field cinema-float-field">
+        <span class="love-particle cinema-drift"></span>
+        <span class="love-particle cinema-drift cinema-delay-1"></span>
+        <span class="love-particle cinema-drift cinema-delay-2"></span>
+        <span class="love-particle cinema-drift cinema-delay-3"></span>
+        <span class="love-particle cinema-drift cinema-delay-4"></span>
+        <span class="love-particle cinema-drift cinema-delay-5"></span>
+        <span class="love-particle cinema-drift cinema-delay-6"></span>
+        <span class="love-particle cinema-drift cinema-delay-7"></span>
+    </div>
+</section>
+
+<!-- ESCENA 28: Sección "Eres hogar" -->
+<section class="cinema-home love-refuge valentine-refugio">
+    <div class="love-home-container cinema-warm">
+        <h2 class="valentine-subtitle cinema-comfort">Eres hogar</h2>
+        <p class="cinema-text-warm love-safe">
+            No un lugar,<br>
+            sino una sensación.<br>
+            No cuatro paredes,<br>
+            sino dos brazos.<br>
+            No una dirección,<br>
+            sino un latido.
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 29: Fondo oscuro con luces rojas -->
+<section class="cinema-red-glow love-passion valentine-fuego">
+    <div class="love-red-ambient cinema-pulse-red">
+        <div class="cinema-red-light love-glow-1"></div>
+        <div class="cinema-red-light love-glow-2"></div>
+        <div class="cinema-red-light love-glow-3"></div>
+        <div class="cinema-red-light love-glow-4"></div>
+        <div class="cinema-red-light love-glow-5"></div>
+        <div class="cinema-red-light love-glow-6"></div>
+        <div class="cinema-red-light love-glow-7"></div>
+    </div>
+</section>
+
+<!-- ESCENA 30: Sección eternidad -->
+<section class="cinema-eternity love-forever valentine-infinito">
+    <div class="love-infinity-loop cinema-endless">
+        <p class="cinema-eternal-text love-timeless">
+            Más allá del tiempo,<br>
+            más allá del espacio,<br>
+            te amaré en cada dimensión,<br>
+            en cada universo paralelo,<br>
+            en cada vida que exista
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 31: Texto poético largo -->
+<section class="cinema-poem-extended love-verse-long valentine-poesia">
+    <div class="love-poem-container cinema-literary">
+        <p class="cinema-stanza love-rhythm">
+            Si pudiera regalarte algo,<br>
+            te regalaría la capacidad de verte<br>
+            a través de mis ojos.<br><br>
+            
+            Solo entonces comprenderías<br>
+            lo especial que eres para mí.<br><br>
+            
+            Verías una mujer extraordinaria,<br>
+            con una luz que ilumina mi mundo,<br>
+            con una risa que sana mis heridas,<br>
+            con un corazón que late al ritmo del mío.<br><br>
+            
+            Mi reina,<br>
+            eres la respuesta a preguntas<br>
+            que nunca supe formular.
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 32: Animación tipo sueño -->
+<section class="cinema-dream love-surreal valentine-sueno">
+    <div class="love-dream-sequence cinema-ethereal">
+        <div class="cinema-dream-layer love-float-1"></div>
+        <div class="cinema-dream-layer love-float-2"></div>
+        <div class="cinema-dream-layer love-float-3"></div>
+    </div>
+    <p class="cinema-dream-text love-whisper">Eres mi sueño despierto</p>
+</section>
+
+<!-- ESCENA 33: Sección "Hoy y siempre" -->
+<section class="cinema-today-forever love-commitment valentine-promesa">
+    <h2 class="valentine-heading-emphasis cinema-strong">Hoy y siempre</h2>
+    <p class="cinema-text-promise love-oath">
+        Hoy te elijo.<br>
+        Mañana te elegiré.<br>
+        Y todos los días que vengan,<br>
+        seguiré eligiéndote.
+    </p>
+</section>
+
+<!-- ESCENA 34: Brillos sutiles -->
+<section class="cinema-shimmer love-sparkle valentine-destello">
+    <div class="love-shimmer-field cinema-glisten">
+        <span class="cinema-sparkle love-shine"></span>
+        <span class="cinema-sparkle love-shine cinema-delay-1"></span>
+        <span class="cinema-sparkle love-shine cinema-delay-2"></span>
+        <span class="cinema-sparkle love-shine cinema-delay-3"></span>
+        <span class="cinema-sparkle love-shine cinema-delay-4"></span>
+        <span class="cinema-sparkle love-shine cinema-delay-5"></span>
+    </div>
+</section>
+
+<!-- ESCENA 35: Amor infinito (loop visual) -->
+<section class="cinema-loop love-cycle valentine-ciclo">
+    <div class="love-infinite-symbol cinema-mobius">
+        <svg class="cinema-infinity-svg" viewBox="0 0 200 100">
+            <path class="love-infinity-path cinema-draw" d="M50,50 Q30,20 50,50 Q70,80 50,50 Q30,20 50,50" />
+            <path class="love-infinity-path cinema-draw" d="M150,50 Q170,80 150,50 Q130,20 150,50 Q170,80 150,50" />
+        </svg>
+    </div>
+    <p class="cinema-loop-text love-eternal">Sin principio, sin final</p>
+</section>
+
+<!-- ESCENA 36: Tipografía grande y poderosa -->
+<section class="cinema-typography-bold love-statement valentine-declaracion">
+    <h1 class="valentine-mega-text cinema-impact">
+        LUZ<br>
+        NICOLL
+    </h1>
+</section>
+
+<!-- ESCENA 37: Sección de calma -->
+<section class="cinema-calm love-tranquil valentine-paz">
+    <div class="love-calm-space cinema-serene">
+        <p class="cinema-text-peaceful love-still">
+            Contigo, el caos se convierte en calma
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 38: Sección de pasión roja -->
+<section class="cinema-passion love-intense valentine-pasion">
+    <div class="love-passion-container cinema-fire">
+        <div class="cinema-flame love-burn"></div>
+        <p class="cinema-text-passionate love-ardent">
+            Arden en mí<br>
+            mil incendios silenciosos<br>
+            cada vez que pronuncias mi nombre
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 39: Glitch romántico suave -->
+<section class="cinema-glitch-soft love-digital-heart valentine-tech">
+    <div class="love-glitch-container cinema-distort">
+        <p class="cinema-glitch-text love-error">
+            <span class="love-glitch-layer-1">Te amo</span>
+            <span class="love-glitch-layer-2">Te amo</span>
+            <span class="love-glitch-layer-3">Te amo</span>
+            <span class="love-glitch-layer-4">Te amo</span>
+
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 40: Transición cinematográfica lenta -->
+<section class="cinema-transition love-crossfade valentine-cambio">
+    <div class="love-transition-layer cinema-dissolve-1"></div>
+    <div class="love-transition-layer cinema-dissolve-2"></div>
+    <div class="love-transition-layer cinema-dissolve-3"></div>
+    <div class="love-transition-layer cinema-dissolve-4"></div>
+    <div class="love-transition-layer cinema-dissolve-5"></div>
+</section>
+
+<!-- ESCENA 41: Última carta -->
+<section class="cinema-final-letter love-conclusion valentine-despedida">
+    <div class="love-letter-final cinema-parchment">
+        <p class="cinema-handwritten-final love-signature">
+            Mi chimichirris,<br><br>
+            
+            Si el amor fuera medible,<br>
+            el mío por ti sería infinito.<br><br>
+            
+            Si el tiempo tuviera forma,<br>
+            cada segundo contigo sería eterno.<br><br>
+            
+            Si pudiera darte el mundo,<br>
+            te daría uno donde solo existieran<br>
+            sonrisas, abrazos y nosotros.<br><br>
+            
+            Gracias por existir.<br>
+            Gracias por ser tú.<br>
+            Gracias por amarme.<br><br>
+            
+            Tuyo, hoy y siempre.
+        </p>
+    </div>
+</section>
+
+<!-- ESCENA 42: Nombre "Luz Nicoll" destacado -->
+<section class="cinema-name-highlight love-identity valentine-nombre">
+    <div class="love-name-glow cinema-illuminate">
+        <!-- efecto neón / glow -->
+        <h2 class="valentine-name-shine cinema-radiant">
+            Luz Nicoll
+        </h2>
+
+        <!-- subtítulo poético y cinematográfico -->
+        <p class="cinema-subtitle-name love-meaning">
+            Mi luz eterna, mi refugio, mi todo ✨
+        </p>
+
+        <!-- partículas o destellos opcionales -->
+        <div class="name-sparkles">
+            <span class="sparkle"></span>
+            <span class="sparkle"></span>
+            <span class="sparkle"></span>
+            <span class="sparkle"></span>
+        </div>
+    </div>
+</section>
+
+<!-- ESCENA 43: Fecha San Valentín -->
+<section class="cinema-date love-timestamp valentine-fecha">
+    <div class="love-date-container cinema-memorial">
+        <!-- fecha principal con brillo y serif elegante -->
+        <p class="cinema-date-text love-commemorate">
+            Feliz San Valentín 2026 💌
+        </p>
+
+        <!-- mensaje romántico secundario con efecto fade lento -->
+        <p class="cinema-date-subtext love-forever-mark">
+            Un amor que trasciende el tiempo, un corazón que late por siempre
+        </p>
+
+        <!-- sutil fondo animado de corazones o partículas -->
+        <div class="date-particles">
+            <span class="heart"></span>
+            <span class="heart"></span>
+            <span class="heart"></span>
+            <span class="heart"></span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ESCENA 44: Mariposas flotando en cámara lenta -->
+<section class="cinema-butterflies love-flight valentine-libertad">
+    <div class="love-butterfly-field cinema-flutter">
+        <div class="love-butterfly cinema-fly cinema-delay-1"></div>
+        <div class="love-butterfly cinema-fly cinema-delay-2"></div>
+        <div class="love-butterfly cinema-fly cinema-delay-3"></div>
+        <div class="love-butterfly cinema-fly cinema-delay-4"></div>
+        <div class="love-butterfly cinema-fly cinema-delay-5"></div>
+    </div>
+</section>
+
+
+<!-- ESCENA 46: Último mensaje de amor -->
+<section class="cinema-last-words love-final-whisper valentine-ultimo">
+    <div class="last-words-overlay"></div>
+    <p class="cinema-text-final love-goodbye">
+        Donde terminen mis palabras,<br>
+        comenzará mi amor eterno por ti.<br>
+        <span class="heart-glow">💜</span>
+    </p>
+</section>
+
+<!-- ESCENA 47: Texto diminuto final -->
+<section class="cinema-tiny-text love-small-voice valentine-susurro-final">
+    <p class="cinema-whisper-tiny love-barely-there">
+        te amo... te amo... te amo...<br>
+        por siempre, mi reina hermosha
+    </p>
+    <div class="tiny-stars">
+        <span>✨</span><span>✨</span><span>✨</span>
+    </div>
+</section>
+<!-- ESCENA 48: Fade to black -->
+<section class="cinema-fade-black love-darkness valentine-negro">
+    <div class="love-black-screen cinema-complete-dark"></div>
+    <div class="black-particles">
+        <span>✨</span>
+        <span>✨</span>
+        <span>✨</span>
+    </div>
+</section>
+<!-- ESCENA 49: Créditos emocionales -->
+<section class="cinema-credits love-acknowledgment valentine-creditos">
+    <div class="love-credits-scroll cinema-roll">
+        <p class="cinema-credit-line">Una historia de amor verdadero</p>
+        <p class="cinema-credit-line">Dedicado a Luz Nicoll</p>
+        <p class="cinema-credit-line">Con todo mi corazón</p>
+        <p class="cinema-credit-line">San Valentín 2026</p>
+        <p class="cinema-credit-line love-special">Te amaré por siempre 💜</p>
+        <p class="cinema-credit-line">Gracias por existir</p>
+        <p class="cinema-credit-line">Cada día contigo es un regalo</p>
+    </div>
+</section>
+<!-- ESCENA 50: Cierre absoluto -->
+<section class="cinema-end love-silence valentine-fin">
+    <div class="love-absolute-void cinema-final-frame">
+        <p class="final-heartbeat">💜</p>
+        <div class="final-fade"></div>
+    </div>
+</section>
+
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// JAVASCRIPT CINEMATOGRÁFICO - EXPERIENCIA INMERSIVA
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Música romántica automática (bajo volumen)
+    const music = document.getElementById('valentine-music');
+    if (music) {
+        music.volume = 0.3;
+        document.addEventListener('click', () => {
+            music.play().catch(e => console.log('Audio autoplay prevented'));
+        }, { once: true });
+    }
+
+    // Intersection Observer para animaciones al scroll
+    const observerOptions = {
+        threshold: 0.3,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                
+                // Animaciones específicas por sección
+                triggerSectionAnimations(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    // Observar todas las secciones
+    document.querySelectorAll('section').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Función para animaciones específicas
+    function triggerSectionAnimations(section) {
+        // Máquina de escribir
+        if (section.classList.contains('cinema-typewriter')) {
+            const text = section.querySelector('.cinema-type');
+            if (text) {
+                text.style.animation = 'typing 4s steps(50) forwards, blink 0.75s step-end infinite';
+            }
+        }
+
+        // Galería de fotos (cargar imágenes)
+        if (section.classList.contains('cinema-gallery')) {
+            const photos = section.querySelectorAll('.love-photo');
+            photos.forEach((photo, index) => {
+                setTimeout(() => {
+                    const photoSrc = photo.getAttribute('data-photo');
+                    if (photoSrc) {
+                        photo.style.backgroundImage = `url('${photoSrc}')`;
+                        photo.style.backgroundSize = 'cover';
+                        photo.style.backgroundPosition = 'center';
+                    }
+                    photo.style.opacity = '1';
+                    photo.style.transform = 'scale(1)';
+                }, index * 200);
+            });
+        }
+    }
+
+    // Cursor personalizado con partículas
+    let particles = [];
+    document.addEventListener('mousemove', (e) => {
+        if (Math.random() > 0.8) {
+            createParticle(e.clientX, e.clientY);
+        }
+    });
+
+    function createParticle(x, y) {
+        const particle = document.createElement('div');
+        particle.style.position = 'fixed';
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.width = '3px';
+        particle.style.height = '3px';
+        particle.style.background = 'var(--dorado-suave)';
+        particle.style.borderRadius = '50%';
+        particle.style.pointerEvents = 'none';
+        particle.style.zIndex = '10000';
+        particle.style.opacity = '0.7';
+        particle.style.boxShadow = '0 0 10px var(--dorado-suave)';
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+            particle.style.transition = 'all 1s ease-out';
+            particle.style.transform = `translateY(-50px)`;
+            particle.style.opacity = '0';
+        }, 10);
+
+        setTimeout(() => {
+            particle.remove();
+        }, 1000);
+    }
+
+    // Parallax suave en scroll
+    let scrollY = 0;
+    window.addEventListener('scroll', () => {
+        scrollY = window.scrollY;
+        
+        // Parallax para flores, pétalos y estrellas
+        document.querySelectorAll('.love-flower, .love-petal, .love-star').forEach((el, index) => {
+            const speed = (index + 1) * 0.05;
+            el.style.transform = `translateY(${scrollY * speed}px)`;
+        });
+    });
+
+    // Animación de latidos sincronizada con scroll
+    const heartSection = document.querySelector('.cinema-heartbeat');
+    if (heartSection) {
+        window.addEventListener('scroll', () => {
+            const rect = heartSection.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                const hearts = heartSection.querySelectorAll('.love-heart');
+                hearts.forEach(heart => {
+                    heart.style.animationPlayState = 'running';
+                });
+            }
+        });
+    }
+
+    // Efecto de brillo en el nombre
+    const nameSection = document.querySelector('.valentine-name-shine');
+    if (nameSection) {
+        setInterval(() => {
+            nameSection.style.textShadow = `
+                0 0 ${60 + Math.random() * 60}px var(--dorado-suave),
+                0 0 ${120 + Math.random() * 60}px var(--rojo-carmin)
+            `;
+        }, 2000);
+    }
+
+    // Efecto de tipeo en tiempo real para sección de código
+    const codeSection = document.querySelector('.cinema-code');
+    if (codeSection) {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateBinaryCode();
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(codeSection);
+    }
+
+    function animateBinaryCode() {
+        const digits = document.querySelectorAll('.cinema-digit');
+        digits.forEach((digit, index) => {
+            setTimeout(() => {
+                digit.style.opacity = '1';
+                digit.style.color = 'var(--rojo-carmin)';
+            }, index * 500);
+        });
+    }
+
+    // Smooth scroll mejorado
+    document.documentElement.style.scrollBehavior = 'smooth';
+
+    // Animación de ondas de sonido reactivas
+    const waves = document.querySelectorAll('.love-wave');
+    if (waves.length > 0 && music) {
+        setInterval(() => {
+            waves.forEach((wave, index) => {
+                const randomScale = 0.8 + Math.random() * 0.4;
+                wave.style.transform = `scaleX(${randomScale})`;
+            });
+        }, 300);
+    }
+
+    // Efecto de respiración en secciones específicas
+    const breatheSections = document.querySelectorAll('.cinema-breathe, .cinema-eternity');
+    breatheSections.forEach(section => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const container = entry.target.querySelector('.love-breathe-container, .love-infinity-loop');
+                    if (container) {
+                        container.style.animation = 'breatheZoom 4s ease-in-out infinite';
+                    }
+                }
+            });
+        }, { threshold: 0.6 });
+        observer.observe(section);
+    });
+
+// Crear más mariposas dinámicamente
+const butterflySection = document.querySelector('.cinema-butterflies');
+if (butterflySection) {
+    const field = butterflySection.querySelector('.love-butterfly-field');
+
+    for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'love-butterfly cinema-fly';
+
+            // Posición aleatoria
+            butterfly.style.top = Math.random() * 80 + 10 + '%';
+            butterfly.style.left = Math.random() * 80 + 10 + '%';
+
+            // Retraso aleatorio para animación
+            butterfly.style.animationDelay = Math.random() * 5 + 's';
+
+            // Contenido: emoji 🦋
+            butterfly.textContent = '🦋';
+
+            // Opcional: tamaño aleatorio para efecto dinámico
+            const size = Math.random() * 30 + 20; // 20px a 50px
+            butterfly.style.fontSize = size + 'px';
+
+            // Añadir al contenedor
+            field.appendChild(butterfly);
+        }, i * 1000);
+    }
+}
+
+
+    // Efecto de estrellas parpadeantes aleatorias
+    const stars = document.querySelectorAll('.love-star');
+    stars.forEach(star => {
+        setInterval(() => {
+            star.style.opacity = Math.random() > 0.5 ? '1' : '0.3';
+        }, Math.random() * 3000 + 1000);
+    });
+
+    // Animación de pétalos continuos
+    const petalSection = document.querySelector('.cinema-petals');
+    if (petalSection) {
+        setInterval(() => {
+            const petal = document.createElement('span');
+            petal.className = 'love-petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (8 + Math.random() * 4) + 's';
+            petalSection.querySelector('.valentine-petal-container').appendChild(petal);
+            
+            setTimeout(() => petal.remove(), 12000);
+        }, 2000);
+    }
+
+    // Efecto glitch controlado
+    const glitchText = document.querySelector('.cinema-glitch-text');
+    if (glitchText) {
+        setInterval(() => {
+            const layers = glitchText.querySelectorAll('span');
+            layers.forEach(layer => {
+                const randomX = (Math.random() - 0.5) * 4;
+                const randomY = (Math.random() - 0.5) * 4;
+                layer.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            });
+            
+            setTimeout(() => {
+                layers.forEach(layer => {
+                    layer.style.transform = 'translate(0, 0)';
+                });
+            }, 100);
+        }, 3000);
+    }
+
+    // Animación de llama
+    const flame = document.querySelector('.cinema-flame');
+    if (flame) {
+        setInterval(() => {
+            const randomHeight = 95 + Math.random() * 10;
+            const randomOpacity = 0.85 + Math.random() * 0.15;
+            flame.style.height = randomHeight + 'px';
+            flame.style.opacity = randomOpacity;
+        }, 150);
+    }
+
+    // Partículas doradas flotantes adicionales
+    const particleSection = document.querySelector('.cinema-particles');
+    if (particleSection) {
+        setInterval(() => {
+            const particle = document.createElement('span');
+            particle.className = 'love-particle cinema-drift';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+            particleSection.querySelector('.love-particle-field').appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 12000);
+        }, 3000);
+    }
+
+    // Efecto de luces rojas pulsantes
+    const redLights = document.querySelectorAll('.cinema-red-light');
+    redLights.forEach((light, index) => {
+        setInterval(() => {
+            const randomOpacity = 0.2 + Math.random() * 0.3;
+            const randomScale = 0.9 + Math.random() * 0.4;
+            light.style.opacity = randomOpacity;
+            light.style.transform = `scale(${randomScale})`;
+        }, 2000 + index * 500);
+    });
+
+    // Consola de amor
+    console.log('%c💖 Para ti mi niña hermosa 💖', 'font-size: 20px; color: #d4af37; text-shadow: 0 0 10px #b11226;');
+    console.log('%cCon todo mi amor, este San Valentín', 'font-size: 14px; color: #d16c7c; font-style: italic;');
+    console.log('%cTe amo infinitamente ∞', 'font-size: 12px; color: #f7f2ee;');
+
+    // Mensaje al salir
+    window.addEventListener('beforeunload', (e) => {
+        e.preventDefault();
+        e.returnValue = '¿Seguro que quieres irte? Este amor es eterno...';
+    });
+
+    // Loading inicial suave
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+        document.body.style.transition = 'opacity 2s ease-in';
+        document.body.style.opacity = '1';
+    }, 100);
+
+});
+</script>
+
+</body>
+</html>
